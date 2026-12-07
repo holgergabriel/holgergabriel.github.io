@@ -463,7 +463,8 @@ em {
   max-width: 34rem;
 }
 
-.resonance-entry-text p {
+.resonance-entry-text h1 {
+  margin: 0;
   font-family: var(--font-serif);
 
   font-size: clamp(3rem, 6vw, 5.5rem);
@@ -743,7 +744,7 @@ em {
     min-height: 70vh;
   }
 
-  .resonance-entry-text p {
+  .resonance-entry-text h1 {
     font-size: clamp(2.5rem, 12vw, 4.5rem);
   }
 
