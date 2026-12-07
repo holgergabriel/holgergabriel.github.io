@@ -39,10 +39,50 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Generate redirects to STRATO
+        run: |
+          python3 - <<'PYTHON'
+          from html import escape
+          from pathlib import Path
+          from urllib.parse import quote
+
+          destination = "https://dersingendemensch.de"
+          source = Path("dist")
+          output = Path("pages-redirects")
+
+          def write_redirect(page, url):
+              target = escape(url, quote=True)
+              page.parent.mkdir(parents=True, exist_ok=True)
+              page.write_text(
+                  '<!doctype html>\n<html lang="de">\n<head>\n'
+                  '<meta charset="utf-8">\n'
+                  '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                  '<title>Der singende Mensch – neue Adresse</title>\n'
+                  f'<link rel="canonical" href="{target}">\n'
+                  f'<meta http-equiv="refresh" content="0;url={target}">\n'
+                  '</head>\n<body>\n'
+                  f'<p>Die Website ist umgezogen. <a href="{target}">Zur neuen Adresse</a></p>\n'
+                  '</body>\n</html>\n',
+                  encoding="utf-8",
+              )
+
+          for page in sorted(source.rglob("index.html")):
+              relative = page.relative_to(source)
+              parts = relative.parent.parts
+              if parts and parts[0] == "intern":
+                  continue
+              path = "/" + (quote("/".join(parts)) + "/" if parts else "")
+              write_redirect(output / relative, destination + path)
+
+          if not (output / "index.html").is_file():
+              raise SystemExit("Missing homepage redirect")
+          write_redirect(output / "404.html", destination + "/")
+          PYTHON
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./pages-redirects
 
   deploy:
     name: Deploy
