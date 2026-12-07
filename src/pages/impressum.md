@@ -4,8 +4,6 @@ title: "Impressum"
 description: "Impressum der Website"
 ---
 
-# Impressum
-
 ## Angaben gemäß § 5 DDG
 Holger Gabriel  
 Alexanderstraße 71  

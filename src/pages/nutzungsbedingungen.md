@@ -4,8 +4,6 @@ title: "Nutzungsbedingungen"
 description: "Nutzungsbedingungen der Website"
 ---
 
-# Nutzungsbedingungen
-
 Diese Nutzungsbedingungen beschreiben die Rahmenbedingungen für den Zugang zur und die Nutzung der Website holgergabriel.github.io („Website“), die von Holger Gabriel („Betreiber“) bereitgestellt wird.
 
 ## 1. Geltungsbereich
